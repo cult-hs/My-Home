@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hamid Ka Ghar Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      :root { --x-serif: "Instrument Serif", "Times New Roman", serif; }
+      .x-bleed { width: 100vw; margin-inline: calc(50% - 50vw); position: relative; }
+      .x-serif { font-family: var(--x-serif); font-weight: var(--weight-regular); letter-spacing: -0.01em; line-height: 0.95; }
+      .x-h2 { font-family: var(--x-serif); font-weight: var(--weight-regular); font-size: clamp(40px, 9vw, 88px); line-height: 0.95; letter-spacing: -0.01em; }
+      .x-eyebrow { font: var(--type-tag); text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-secondary); margin-bottom: 12px; }
+      .x-sec { padding-block: 72px 24px; display: grid; gap: 24px; }
+      .x-sec .x-lead { font: var(--type-body); color: var(--text-secondary); max-width: 56ch; margin-top: 12px; }
+
+      /* floating pill nav */
+      .x-nav { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 50; width: min(560px, calc(100vw - 24px));
+        display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 4px; border-radius: var(--r-pill);
+        background: var(--mat-regular); backdrop-filter: var(--hark-blur); -webkit-backdrop-filter: var(--hark-blur); box-shadow: var(--hark-shadow); border: 1px solid var(--stroke-secondary); }
+      .x-nav button, .x-nav a { min-height: var(--tap); padding: 0 18px; border: 0; background: none; color: var(--text-primary); font: var(--type-label); border-radius: var(--r-pill); text-decoration: none; display: inline-flex; align-items: center; cursor: pointer; }
+      .x-nav .x-menu-btn { justify-self: start; }
+      .x-nav .x-logo { font-family: var(--x-serif); font-size: 26px; letter-spacing: 0.04em; padding: 0 12px; }
+      .x-nav .x-enq { justify-self: end; background: var(--fill-primary); color: var(--text-primary-on); }
+      .x-menu { position: fixed; inset: 0; z-index: 45; background: var(--mat-regular); backdrop-filter: var(--hark-blur); -webkit-backdrop-filter: var(--hark-blur);
+        display: grid; place-content: center; gap: 8px; text-align: center; opacity: 0; visibility: hidden; transition: opacity var(--dur-quick) var(--ease-out), visibility 0s linear var(--dur-quick); }
+      .x-menu.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
+      .x-menu a { font-family: var(--x-serif); font-size: clamp(34px, 8vw, 56px); text-decoration: none; padding: 4px 16px; min-height: var(--tap); }
+
+      /* hero scroll reveal */
+      .x-hero { height: 300vh; }
+      .x-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--fill-primary-on); }
+      .x-cam { position: absolute; inset: 0; transform: scale(var(--x-zoom, 1.14)); will-change: transform; }
+      .x-cam img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; }
+      .x-cam .x-new { --r: 0%;
+        -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 52%, #000 calc(var(--r) - 14%), rgb(0 0 0 / 0.6) calc(var(--r) - 7%), transparent var(--r));
+        mask-image: radial-gradient(ellipse 62% 70% at 50% 52%, #000 calc(var(--r) - 14%), rgb(0 0 0 / 0.6) calc(var(--r) - 7%), transparent var(--r)); }
+      .x-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.75), transparent 55%); opacity: var(--x-t, 0); pointer-events: none; }
+      .x-hero-copy { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 var(--gutter) max(72px, 12svh); text-align: center; color: #fff;
+        opacity: var(--x-t, 0); transform: translateY(calc((1 - var(--x-t, 0)) * 40px)); }
+      .x-hero-copy h1 { font-family: var(--x-serif); font-weight: var(--weight-regular); font-size: clamp(56px, 14vw, 148px); line-height: 0.9; }
+      .x-hero-copy p { font: var(--type-label); letter-spacing: 0.06em; margin-top: 14px; color: rgb(255 255 255 / 0.85); }
+      .x-tag { position: absolute; top: 76px; left: var(--gutter); font: var(--type-tag); letter-spacing: 0.14em; text-transform: uppercase; color: #1d1d1f; background: rgb(255 255 255 / 0.7); padding: 6px 12px; border-radius: var(--r-pill); opacity: calc(1 - var(--x-t, 0)); }
+      .x-hint { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font: var(--type-caption); letter-spacing: 0.12em; text-transform: uppercase; color: #fff;
+        background: rgb(0 0 0 / 0.45); padding: 8px 14px; border-radius: var(--r-pill); opacity: calc(1 - var(--x-p, 0) * 3); display: flex; gap: 8px; align-items: center; }
+      .x-hint i { width: 1px; height: 14px; background: currentColor; animation: x-bob 1.6s var(--ease-out) infinite; }
+      @keyframes x-bob { 0% { transform: translateY(-4px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(4px); opacity: 0; } }
+
+      /* before / after */
+      .x-ba { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-l); overflow: hidden; --pos: 50%; background: var(--fill-tertiary); touch-action: pan-y; }
+      .x-ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .x-ba .x-after { clip-path: inset(0 0 0 var(--pos)); }
+      .x-ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+      .x-ba .x-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: #fff; transform: translateX(-1px); pointer-events: none; }
+      .x-ba .x-knob { position: absolute; top: 50%; left: var(--pos); width: var(--tap); height: var(--tap); border-radius: 50%; background: #fff; color: #1d1d1f; transform: translate(-50%, -50%);
+        display: grid; place-items: center; font: var(--type-label); box-shadow: var(--hark-shadow); pointer-events: none; }
+      .x-ba .x-lbl { position: absolute; top: 12px; font: var(--type-tag); letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: rgb(0 0 0 / 0.5); padding: 6px 12px; border-radius: var(--r-pill); pointer-events: none; }
+      .x-ba input:focus-visible ~ .x-knob { outline: 2px solid var(--fill-primary); outline-offset: 3px; }
+      .x-feat { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 24px; }
+      .x-feat li { padding: 14px 0; border-top: 1px solid var(--stroke-secondary); display: grid; grid-template-columns: 32px 1fr; font: var(--type-body); }
+      .x-feat li span { font: var(--type-caption); color: var(--text-secondary); padding-top: 2px; }
+
+      /* view from above */
+      .x-above { height: 220vh; }
+      .x-above .x-stage { display: grid; place-items: center; }
+      .x-bigword { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-family: var(--x-serif); font-size: clamp(64px, 17vw, 220px); line-height: 0.85; color: var(--text-primary); opacity: 0.9; z-index: 0; padding: 0 12px; }
+      .x-aerial { position: relative; z-index: 1; width: min(1000px, calc(100vw - 2 * var(--gutter))); aspect-ratio: 1195 / 896; max-height: 80svh; border-radius: var(--r-l); overflow: hidden; box-shadow: var(--hark-shadow);
+        clip-path: inset(calc((1 - var(--x-az, 0.7)) * 50%) round var(--r-l)); opacity: var(--x-ao, 0.3); }
+      .x-aerial img { width: 100%; height: 100%; object-fit: cover; }
+      .x-cloud { position: absolute; z-index: 2; width: 90vw; height: 70svh; border-radius: 50%; pointer-events: none; filter: blur(30px);
+        background: radial-gradient(closest-side, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.6) 45%, transparent); will-change: transform; }
+      .x-cloud.c1 { left: -30vw; top: -10svh; } .x-cloud.c2 { right: -30vw; top: 20svh; } .x-cloud.c3 { left: -10vw; bottom: -25svh; width: 120vw; }
+      .x-cloud.c4 { right: -20vw; top: -25svh; width: 70vw; opacity: 0.8; }
+      .x-spot { position: absolute; transform: translate(-50%, -50%); width: var(--tap); height: var(--tap); border-radius: 50%; border: 0; cursor: pointer; z-index: 3;
+        background: var(--fill-primary); color: var(--text-primary-on); font: var(--type-label); box-shadow: 0 0 0 6px rgb(255 255 255 / 0.3); }
+      .x-spot::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid #fff; animation: x-ping 2s var(--ease-out) infinite; }
+      @keyframes x-ping { from { transform: scale(0.8); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+      .x-info { position: absolute; z-index: 4; left: 12px; right: 12px; bottom: 12px; max-width: 340px; padding: 16px; border-radius: var(--r-m);
+        background: var(--mat-regular); backdrop-filter: var(--hark-blur); -webkit-backdrop-filter: var(--hark-blur); box-shadow: var(--hark-shadow); }
+      .x-info[hidden] { display: none; }
+      .x-info h3 { font: var(--type-heading); margin-bottom: 4px; } .x-info p { font: var(--type-small); color: var(--text-secondary); }
+      .x-info button { position: absolute; top: 4px; right: 4px; width: var(--tap); height: var(--tap); border: 0; background: none; color: var(--text-primary); font-size: 20px; cursor: pointer; }
+
+      /* plan */
+      .x-zoom { margin: 0; border-radius: var(--r-l); overflow: hidden; background: var(--fill-tertiary); position: relative; cursor: zoom-in; }
+      .x-zoom img { width: 100%; }
+      .x-zoom figcaption { position: absolute; right: 12px; bottom: 12px; font: var(--type-caption); background: rgb(0 0 0 / 0.55); color: #fff; padding: 6px 12px; border-radius: var(--r-pill); }
+      .x-zoom.is-open { position: fixed; inset: 0; z-index: 60; border-radius: 0; overflow: auto; cursor: zoom-out; background: var(--fill-primary-on); }
+      .x-zoom.is-open img { width: max(200%, 1400px); max-width: none; }
+      .x-zoom.is-open figcaption { position: fixed; }
+      .x-bp { border-radius: var(--r-l); padding: 20px; display: grid; gap: 16px; border: 1px solid var(--stroke-primary);
+        background-color: var(--fill-tertiary);
+        background-image: linear-gradient(var(--stroke-secondary) 1px, transparent 1px), linear-gradient(90deg, var(--stroke-secondary) 1px, transparent 1px);
+        background-size: 24px 24px; }
+      .x-bp h3 { font-family: var(--x-serif); font-weight: var(--weight-regular); font-size: 40px; line-height: 1; }
+      .x-bp img { border-radius: var(--r-m); width: 100%; }
+      .x-bp .x-dims { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+      .x-bp .x-dims div { padding: 12px 14px; border-radius: var(--r-s); background: var(--fill-primary-on); border: 1px solid var(--stroke-secondary); }
+      .x-bp .x-dims b { display: block; font: var(--type-heading); } .x-bp .x-dims span { font: var(--type-caption); color: var(--text-secondary); }
+
+      /* cost cards */
+      .x-premium { border-radius: var(--r-xl); padding: clamp(20px, 4vw, 40px); border: 1px solid var(--stroke-secondary); display: grid; gap: 24px;
+        background: radial-gradient(120% 80% at 100% 0%, var(--fill-tertiary), transparent 60%), var(--fill-primary-on); }
+      .x-glass-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+      .x-glass { border-radius: var(--r-l); padding: 22px; border: 1px solid var(--stroke-secondary); background: var(--mat-thin); backdrop-filter: var(--hark-blur); -webkit-backdrop-filter: var(--hark-blur); display: grid; gap: 10px; align-content: start; }
+      .x-glass h3 { font: var(--type-label); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.1em; }
+      .x-glass .x-fig { font-family: var(--x-serif); font-size: clamp(38px, 6vw, 52px); line-height: 1; }
+      .x-glass ul { margin: 0; padding-left: 18px; font: var(--type-small); color: var(--text-secondary); display: grid; gap: 4px; }
+      .x-totalbar { border-radius: var(--r-l); padding: 22px 24px; background: var(--fill-primary); color: var(--text-primary-on); display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: baseline; justify-content: space-between; }
+      .x-totalbar p:first-child { font: var(--type-label); letter-spacing: 0.1em; text-transform: uppercase; }
+      .x-totalbar .x-fig { font-family: var(--x-serif); font-size: clamp(44px, 9vw, 72px); line-height: 1; }
+      .x-totalbar small { display: block; font: var(--type-small); opacity: 0.75; }
+      .x-wrap-stage { overflow: hidden; }
+
+      /* walkthrough gallery tour */
+      .x-wt-head { padding-block: 72px 32px; }
+      .x-wt { height: calc(100svh + 8 * 80svh); }
+      .x-wt__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: rgb(10 9 8); color: #fff; isolation: isolate; touch-action: pan-y; }
+      .x-wt__rooms { position: absolute; inset: 0; }
+      .x-room { position: absolute; inset: 0; margin: 0; opacity: 0; will-change: opacity; }
+      .x-room:first-child { opacity: 1; }
+      .x-room__cam { position: absolute; inset: 0; transform-origin: 50% 55%; will-change: transform; }
+      .x-room__cam img { width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
+      .x-room::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background: linear-gradient(to top, rgb(0 0 0 / 0.72), transparent 45%), linear-gradient(to bottom, rgb(0 0 0 / 0.55), transparent 28%); }
+      .x-room figcaption { position: absolute; z-index: 2; left: var(--gutter); bottom: max(32px, 6svh);
+        max-width: min(60%, calc(100vw - 2 * var(--gutter) - clamp(112px, 18vw, 180px) - 20px)); will-change: transform, opacity; }
+      .x-room figcaption b { display: block; font-family: var(--x-serif); font-weight: var(--weight-regular); font-size: clamp(36px, 7vw, 72px); line-height: 0.95; letter-spacing: -0.01em; }
+      .x-room figcaption span { display: block; font: var(--type-label); letter-spacing: 0.06em; color: rgb(255 255 255 / 0.82); margin-top: 10px; }
+      .x-wt__bar { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 76px var(--gutter) 0; }
+      .x-wt__brand { font-family: var(--x-serif); font-size: 24px; letter-spacing: 0.04em; }
+      .x-wt__count { font: var(--type-label); font-family: "Geist Mono", ui-monospace, monospace; letter-spacing: 0.12em; }
+      .x-wt__prog { position: absolute; z-index: 3; top: 114px; left: var(--gutter); right: var(--gutter); height: 1px; background: rgb(255 255 255 / 0.22); }
+      .x-wt__prog i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
+      .x-wt__side { position: absolute; z-index: 3; right: var(--gutter); bottom: max(32px, 6svh); display: grid; gap: 12px; justify-items: end; }
+      .x-mini { position: relative; width: clamp(112px, 18vw, 180px); border-radius: var(--r-s); overflow: hidden; border: 1px solid rgb(255 255 255 / 0.3); box-shadow: var(--hark-shadow); background: rgb(0 0 0 / 0.4); }
+      .x-mini img { display: block; width: 100%; opacity: 0.88; }
+      .x-mini__dot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #fff;
+        box-shadow: 0 0 0 3px rgb(255 190 110 / 0.5), 0 0 16px 5px rgb(255 190 110 / 0.85); transition: transform 0.7s var(--ease-out); will-change: transform; }
+      .x-mini__dot::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid rgb(255 210 150); animation: x-ping 1.8s var(--ease-out) infinite; }
+      .x-wt__ctrl { display: flex; gap: 8px; }
+      .x-wt__ctrl button { width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.4); background: rgb(0 0 0 / 0.35); color: #fff; font: var(--type-label); cursor: pointer;
+        backdrop-filter: var(--hark-blur); -webkit-backdrop-filter: var(--hark-blur); }
+      .x-wt__ctrl button:disabled { opacity: 0.35; cursor: default; }
+      .x-wt__ctrl button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+      .x-vcard { margin-top: 32px; border-radius: var(--r-l); padding: clamp(16px, 3vw, 24px); border: 1px solid var(--stroke-secondary); background: var(--fill-tertiary); display: grid; gap: 16px; }
+      .x-vcard__head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+      .x-vcard h3 { font-family: var(--x-serif); font-weight: var(--weight-regular); font-size: 36px; line-height: 1; }
+      .x-vcard video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: var(--r-m); background: rgb(0 0 0); }
+      .x-vcard button.btn { cursor: pointer; }
+      .x-vbox { position: relative; border-radius: var(--r-m); overflow: hidden; }
+      .x-vposter { position: absolute; inset: 0; padding: 0; border: 0; background: rgb(0 0 0); cursor: pointer; display: grid; place-items: center; }
+      .x-vposter[hidden] { display: none; }
+      .x-vposter img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .x-vposter span { position: relative; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; color: #1d1d1f; background: rgb(255 255 255 / 0.85); box-shadow: var(--hark-shadow); }
+      @media (prefers-reduced-motion: reduce) {
+        .x-wt { height: auto; }
+        .x-wt__stage { position: relative; height: auto; padding: 128px 0 28px; }
+        .x-wt__rooms { position: relative; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--gutter); scrollbar-width: none; }
+        .x-room { position: relative; flex: 0 0 min(88%, 900px); aspect-ratio: 4 / 3; opacity: 1; scroll-snap-align: center; border-radius: var(--r-l); overflow: hidden; }
+        .x-room figcaption { bottom: 20px; left: 20px; max-width: calc(100% - 40px); }
+        .x-wt__prog { display: none; }
+        .x-wt__side { position: relative; right: auto; bottom: auto; display: flex; justify-content: space-between; align-items: end; padding: 16px var(--gutter) 0; }
+        .x-mini__dot { transition: none; } .x-mini__dot::after { animation: none; }
+      }
+
+      /* motion */
+      .js .x-up { opacity: 0; transform: translateY(36px); transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); }
+      .js .x-up.is-in { opacity: 1; transform: none; }
+      [data-parallax] { will-change: transform; }
+      @media (prefers-reduced-motion: reduce) {
+        .x-hero, .x-above { height: auto; }
+        .x-stage { position: relative; }
+        .x-above .x-stage { height: auto; padding: 96px 0; }
+        .x-cloud, .x-hint { display: none; }
+        .js .x-up { opacity: 1; transform: none; transition: none; }
+        .x-spot::after, .x-hint i { animation: none; }
+      }
+    </style>
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <nav class="x-nav" aria-label="Main">
+      <button class="x-menu-btn" type="button" aria-expanded="false" aria-controls="x-menu">Menu</button>
+      <a class="x-logo" href="#top" aria-label="Hamid Ka Ghar, top">HK</a>
+      <a class="x-enq" href="#andaza">Enquire</a>
+    </nav>
+    <div class="x-menu" id="x-menu" aria-hidden="true">
+      <a href="#pehle">Pehle vs Baad</a>
+      <a href="#upar">View from above</a>
+      <a href="#naqsha">Naqsha</a>
+      <a href="#chhat">Chhat ka kharcha</a>
+      <a href="#andaza">Pura andaza</a>
+    </div>
+
+    <div class="page" id="top">
+      <main class="main">
+        <!-- 1. HERO -->
+        <section class="x-hero x-bleed" id="hero" aria-label="Hamid Ka Ghar">
+          <div class="x-stage">
+            <div class="x-cam">
+              <img src="front_sketch.jpg" alt="Naye ghar ke front ka pencil sketch" fetchpriority="high" />
+              <img class="x-new" src="front_new.jpg" alt="Naye ghar ka photoreal front render" />
+            </div>
+            <div class="x-shade"></div>
+            <p class="x-tag">Sketch → Render</p>
+            <div class="x-hero-copy">
+              <h1>Hamid Ka Ghar</h1>
+              <p>Parking + 5 manzil · 20 ft front · Azamgarh, UP</p>
+            </div>
+            <p class="x-hint"><i></i>Scroll karein</p>
+          </div>
+        </section>
+
+        <!-- 2. BEFORE / AFTER -->
+        <section class="x-sec x-up" id="pehle" data-nav="Pehle vs Baad">
+          <div>
+            <p class="x-eyebrow">Before / After</p>
+            <h2 class="x-h2">Pehle vs Baad Mein</h2>
+            <p class="x-lead">Slider ko left-right kheenchein: aaj ka ghar, aur naya front.</p>
+          </div>
+          <div class="x-ba" id="ba">
+            <img src="current_front.jpg" alt="Abhi ka ghar, current front" loading="lazy" />
+            <img class="x-after" src="front_new.jpg" alt="Naya front, concept render" loading="lazy" />
+            <span class="x-lbl" style="left:12px">Pehle</span>
+            <span class="x-lbl" style="right:12px">Baad mein</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Pehle aur baad ki tasveer ke beech slider" />
+            <span class="x-line"></span>
+            <span class="x-knob" aria-hidden="true">⇆</span>
+          </div>
+          <div>
+            <h3 class="x-serif" style="font-size:36px;margin-bottom:12px">Naya front kaisa lagega</h3>
+            <ul class="x-feat">
+              <li><span>01</span>Khuli stilt parking, walnut-slat sliding gate aur alag pedestrian gate</li>
+              <li><span>02</span>Stone pillar pe lit name plate</li>
+              <li><span>03</span>Har floor pe 20×4 ft glass-railing balcony</li>
+              <li><span>04</span>Safed plaster facade, dark wood louvre fins ke saath</li>
+              <li><span>05</span>Raat mein warm cove lights</li>
+              <li><span>06</span>Terrace pe mumty, paani ki tankiyan aur solar</li>
+            </ul>
+            <p class="fineprint" style="margin-top:12px">AI concept render — floors ki ginti aur detail final naqshe se tay hogi.</p>
+          </div>
+        </section>
+
+        <!-- 3. VIEW FROM ABOVE -->
+        <section class="x-above x-bleed" id="upar" data-nav="Upar se" aria-label="View from above">
+          <div class="x-stage">
+            <p class="x-bigword" aria-hidden="true" data-parallax="-0.15">VIEW<br />FROM<br />ABOVE</p>
+            <div class="x-aerial" id="aerial">
+              <img src="aerial.jpg" alt="Ghar ka aerial view: terrace pe solar panel, neeche gate aur parking" loading="lazy" />
+              <button class="x-spot" type="button" style="left:54%;top:42%" data-spot="a" aria-label="A: Chhat, terrace aur solar">A</button>
+              <button class="x-spot" type="button" style="left:51%;top:84%" data-spot="b" aria-label="B: Front gate aur parking">B</button>
+              <div class="x-info" id="info-a" hidden role="status">
+                <button type="button" aria-label="Band karein">×</button>
+                <h3>A — Chhat / Terrace + Solar</h3>
+                <p>Mumty, do paani ki tankiyan, solar panel aur khula baithne ka terrace.</p>
+              </div>
+              <div class="x-info" id="info-b" hidden role="status">
+                <button type="button" aria-label="Band karein">×</button>
+                <h3>B — Front gate + parking</h3>
+                <p>Walnut-slat sliding gate, pedestrian gate, lit name plate aur neeche stilt parking.</p>
+              </div>
+            </div>
+            <span class="x-cloud c1" data-cloud="-1"></span>
+            <span class="x-cloud c2" data-cloud="1"></span>
+            <span class="x-cloud c3" data-cloud="-0.6"></span>
+            <span class="x-cloud c4" data-cloud="0.8"></span>
+          </div>
+        </section>
+
+        <!-- 4. NAQSHA -->
+        <section class="x-sec x-up" id="naqsha" data-nav="Naqsha">
+          <div>
+            <p class="x-eyebrow">Naqsha · First Floor</p>
+            <h2 class="x-h2">2 aage ke kamre, 1 peeche, 2 toilet</h2>
+          </div>
+          <figure class="x-zoom" id="plan" tabindex="0" role="button" aria-label="Floor plan bada karke dekhein">
+            <img src="plan_3d.jpg" alt="First floor ka 3D plan" loading="lazy" />
+            <figcaption>Tap karke zoom</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table>
+              <caption>First floor ke kamre</caption>
+              <thead>
+                <tr><th scope="col">Kamra</th><th scope="col">Size</th><th scope="col">Area</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Front Balcony <small>Glass railing</small></th><td>20′ × 4′</td><td class="num">80 sq ft</td></tr>
+                <tr><th scope="row">Bedroom-2 <small>Aage</small></th><td>10′ × 10′</td><td class="num">100 sq ft</td></tr>
+                <tr><th scope="row">Bedroom-3 <small>Aage</small></th><td>10′ × 10′</td><td class="num">100 sq ft</td></tr>
+                <tr><th scope="row">Lobby / Passage</th><td class="muted">—</td><td class="muted">—</td></tr>
+                <tr><th scope="row">Stairs</th><td>7′ × 10′</td><td class="num">70 sq ft</td></tr>
+                <tr><th scope="row">Kitchen</th><td>6′ × 8′</td><td class="num">48 sq ft</td></tr>
+                <tr><th scope="row">Toilet / Bath-1</th><td>4′ × 5′</td><td class="num">20 sq ft</td></tr>
+                <tr><th scope="row">Toilet / Bath-2</th><td>4′ × 5′</td><td class="num">20 sq ft</td></tr>
+                <tr><th scope="row">Master Bedroom-1 <small>Peeche</small></th><td>10′ × 10′</td><td class="num">100 sq ft</td></tr>
+                <tr><th scope="row">O.T.S. Duct</th><td>3′ × 3′</td><td class="num">9 sq ft</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="x-bp x-up">
+            <div>
+              <p class="x-eyebrow">Plot</p>
+              <h3>Plot Blueprint</h3>
+            </div>
+            <img src="blueprint_user.jpg" alt="Plot ka blueprint: aage 20 ft chauda, peeche 15 ft, 50 ft gehra" loading="lazy" data-parallax="0.04" />
+            <div class="x-dims">
+              <div><b>20 ft × 18 ft</b><span>Aage ka hissa (pehle 18 ft gehraai)</span></div>
+              <div><b>15 ft × 32 ft</b><span>Peeche ka hissa</span></div>
+              <div><b>50 ft</b><span>Kul gehraai</span></div>
+              <div><b>≈ 840 sq ft</b><span>Har floor: 20×18 + 15×32</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4b. ANDAR KA WALKTHROUGH -->
+        <section id="andar" data-nav="Walkthrough" aria-label="Andar ka walkthrough, first floor">
+          <div class="x-wt-head">
+            <p class="x-eyebrow">Andar ka Walkthrough · Virtual gallery tour</p>
+            <h2 class="x-h2">Andar ka Walkthrough — First Floor</h2>
+            <p class="fineprint" style="margin-top:12px">Scroll karein, ya phone pe swipe / Next dabayein: seedhi se master bedroom tak, naqshe ke kram mein.</p>
+          </div>
+          <div class="x-wt x-bleed" id="wt">
+            <div class="x-wt__stage" role="region" aria-roledescription="carousel" aria-label="First floor walkthrough">
+              <div class="x-wt__rooms">
+                <figure class="x-room" data-pos="60,58"><div class="x-room__cam"><img src="w1_stairs.jpg" alt="Warm roshni mein seedhi, upar first floor ki taraf" /></div><figcaption><b>Seedhi se upar</b><span>Stairs 7′×10′</span></figcaption></figure>
+                <figure class="x-room" data-pos="52,44"><div class="x-room__cam"><img src="w2_lobby.jpg" alt="Lobby aur passage, baithak ke saath" loading="lazy" /></div><figcaption><b>Lobby / Passage</b><span>Baithak</span></figcaption></figure>
+                <figure class="x-room" data-pos="30,58"><div class="x-room__cam"><img src="w5_bed2.jpg" alt="Bedroom 2, balcony ke darwaze ke saath" loading="lazy" /></div><figcaption><b>Bedroom 2</b><span>10′×10′, balcony ke saath</span></figcaption></figure>
+                <figure class="x-room" data-pos="45,72"><div class="x-room__cam"><img src="w6_bed3.jpg" alt="Bedroom 3, study corner ke saath" loading="lazy" /></div><figcaption><b>Bedroom 3</b><span>10′×10′, study corner</span></figcaption></figure>
+                <figure class="x-room" data-pos="25,82"><div class="x-room__cam"><img src="w8_balcony.jpg" alt="Front balcony, glass railing ke saath" loading="lazy" /></div><figcaption><b>Front Balcony</b><span>20′×4′</span></figcaption></figure>
+                <figure class="x-room" data-pos="70,42"><div class="x-room__cam"><img src="w3_kitchen.jpg" alt="L-shape modular kitchen" loading="lazy" /></div><figcaption><b>Kitchen</b><span>6′×8′, L-shape</span></figcaption></figure>
+                <figure class="x-room" data-pos="62,28"><div class="x-room__cam"><img src="w7_toilet.jpg" alt="Toilet aur bath" loading="lazy" /></div><figcaption><b>Toilet / Bath</b><span>4′×5′</span></figcaption></figure>
+                <figure class="x-room" data-pos="52,22"><div class="x-room__cam"><img src="w4_master.jpg" alt="Master bedroom, peeche ki taraf" loading="lazy" /></div><figcaption><b>Master Bedroom</b><span>10′×10′</span></figcaption></figure>
+              </div>
+              <div class="x-wt__bar">
+                <span class="x-wt__brand">HK · Gallery</span>
+                <span class="x-wt__count" id="wt-count" aria-live="polite">01 / 08</span>
+              </div>
+              <div class="x-wt__prog" aria-hidden="true"><i></i></div>
+              <div class="x-wt__side">
+                <div class="x-mini" aria-hidden="true">
+                  <img src="plan_3d.jpg" alt="" loading="lazy" />
+                  <span class="x-mini__dot"></span>
+                </div>
+                <div class="x-wt__ctrl">
+                  <button type="button" data-go="-1" aria-label="Pichhla kamra">←</button>
+                  <button type="button" data-go="1" aria-label="Agla kamra">→</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="x-vcard x-up">
+            <div class="x-vcard__head">
+              <h3>Pura walkthrough video <span class="pill">41 s</span></h3>
+              <button class="btn" type="button" id="wt-fs">Full screen</button>
+            </div>
+            <div class="x-vbox">
+              <video id="wt-video" src="Hamid_Ghar_Interior_Walkthrough.mp4" controls playsinline muted preload="none" aria-label="First floor ka interior walkthrough video"></video>
+              <button class="x-vposter" type="button" id="wt-poster" aria-label="Video chalayein"><img src="w2_lobby.jpg" alt="" loading="lazy" /><span aria-hidden="true">▶</span></button>
+            </div>
+            <p class="fineprint">AI concept interiors — aapke naqshe ke kamron ke hisaab se; final furniture/rang aap tay karenge.</p>
+          </div>
+        </section>
+
+        <!-- 5. CHHAT -->
+        <section class="x-sec x-up" id="chhat" data-nav="Chhat">
+          <div>
+            <p class="x-eyebrow">Roof / Lenter</p>
+            <h2 class="x-h2">Chhat (Roof / Lenter) ka kharcha</h2>
+          </div>
+          <div class="x-premium">
+            <section class="stats">
+              <div class="stat"><span class="stat__fig">≈ <span data-count="840">840</span></span><span class="stat__label">sq ft lenter, har floor</span></div>
+              <div class="stat"><span class="stat__fig"><span data-count="6">6</span> lenter</span><span class="stat__label">Parking ki chhat + 5 floor</span></div>
+              <div class="stat"><span class="stat__fig"><span data-count="5">5</span> inch</span><span class="stat__label">RCC slab</span></div>
+            </section>
+            <div class="breakdown">
+              <dl>
+                <div class="row">
+                  <dt>RCC slab, material ke saath <small>₹220–330/sq ft · cement, sariya, gitti, balu, shuttering, labour</small></dt>
+                  <dd>₹<span data-count="1.85" data-dec="2">1.85</span> – <span data-count="2.77" data-dec="2">2.77</span> L / lenter</dd>
+                </div>
+                <div class="row">
+                  <dt>Sirf labour <small>₹120–180/sq ft, material aap khud khareedein</small></dt>
+                  <dd>₹<span data-count="1.0" data-dec="1">1.0</span> – <span data-count="1.5" data-dec="1">1.5</span> L / lenter</dd>
+                </div>
+                <div class="row">
+                  <dt>Top terrace waterproofing <small>₹40–100/sq ft</small></dt>
+                  <dd>₹<span data-count="0.34" data-dec="2">0.34</span> – <span data-count="0.84" data-dec="2">0.84</span> L</dd>
+                </div>
+                <div class="row row--total">
+                  <dt>6 lenter ka total <small>Parking ki chhat + 5 floor, material ke saath</small></dt>
+                  <dd>₹<span data-count="11.1" data-dec="1">11.1</span> – <span data-count="16.6" data-dec="1">16.6</span> L</dd>
+                </div>
+              </dl>
+              <p class="fineprint">Beams aur columns iske alawa hain; rate engineer ke design aur sariya ki quantity pe depend karega.</p>
+            </div>
+          </div>
+          <p class="fineprint">Sources: sitesetu.app (Oct 2026: ₹252–330 material ke saath, labour ₹120–180), smartscalehousedesign.com, biddaro.com (₹200–400).</p>
+        </section>
+
+        <!-- 6. ANDAZA -->
+        <section class="x-sec x-up" id="andaza" data-nav="Andaza">
+          <div>
+            <p class="x-eyebrow">Azamgarh rates</p>
+            <h2 class="x-h2">Pure ghar ka andaza</h2>
+          </div>
+          <div class="x-glass-row">
+            <article class="x-glass">
+              <h3>Construction</h3>
+              <p class="x-fig">₹<span data-count="83">83</span> L – <span data-count="1.04" data-dec="2">1.04</span> Cr</p>
+              <ul>
+                <li>Built-up ≈ 5,140 sq ft</li>
+                <li>Material ₹1,250–1,450/sq ft ≈ ₹64–75 L</li>
+                <li>Labour ₹360–580/sq ft ≈ ₹18.5–30 L</li>
+              </ul>
+            </article>
+            <article class="x-glass">
+              <h3>Interior · normal + modern</h3>
+              <p class="x-fig">₹<span data-count="18.5" data-dec="1">18.5</span> – <span data-count="30">30</span> L</p>
+              <ul>
+                <li>≈ ₹3.7–6 L har floor</li>
+                <li>Laminate modular kitchen, wardrobes, TV unit</li>
+                <li>Gypsum ceiling, LED aur fans</li>
+              </ul>
+            </article>
+            <article class="x-glass">
+              <h3>Extras</h3>
+              <p class="x-fig">₹<span data-count="3.5" data-dec="1">3.5</span> – <span data-count="8">8</span> L</p>
+              <ul>
+                <li>Gate + front, waterproofing</li>
+                <li>Naqsha pass + soil test</li>
+                <li>Upar se 10% contingency</li>
+              </ul>
+            </article>
+          </div>
+          <div class="x-totalbar">
+            <p>Total, bina lift</p>
+            <p class="x-fig">₹<span data-count="1.15" data-dec="2">1.15</span> – <span data-count="1.55" data-dec="2">1.55</span> Cr<small>Lift lagwaein to ₹10–15 L aur</small></p>
+          </div>
+          <div class="links"><a class="btn" data-hark-action="thekedar-quotes">Azamgarh ke 3 thekedar se quote mangwao</a></div>
+          <p class="fineprint">Sab andaza hai (Nov 2026). 2–3 local thekedar se itemised quote lena. Sources: genuinerate.com/rates/azamgarh, rp-infrastructure.in, designsqr.com.</p>
+        </section>
+      </main>
+      <footer class="foot">
+        <p>Concept by Hark for Hamid · Not for construction</p>
+        <div class="links"><a class="btn" href="#top">↑ Back to top</a></div>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+        var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+
+        /* menu */
+        var mBtn = document.querySelector(".x-menu-btn"), menu = document.getElementById("x-menu");
+        function setMenu(open) { menu.classList.toggle("is-open", open); mBtn.setAttribute("aria-expanded", open); menu.setAttribute("aria-hidden", !open); mBtn.textContent = open ? "Close" : "Menu"; }
+        mBtn.addEventListener("click", function () { setMenu(!menu.classList.contains("is-open")); });
+        menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setMenu(false); closeZoom(); } });
+
+        /* before/after */
+        var ba = document.getElementById("ba"), range = ba.querySelector("input");
+        range.addEventListener("input", function () { ba.style.setProperty("--pos", range.value + "%"); });
+
+        /* hotspots */
+        var infos = document.querySelectorAll(".x-info");
+        document.querySelectorAll(".x-spot").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var t = document.getElementById("info-" + b.dataset.spot), was = !t.hidden;
+            infos.forEach(function (i) { i.hidden = true; });
+            t.hidden = was;
+          });
+        });
+        infos.forEach(function (i) { i.querySelector("button").addEventListener("click", function () { i.hidden = true; }); });
+
+        /* plan zoom */
+        var plan = document.getElementById("plan"), cap = plan.querySelector("figcaption");
+        function closeZoom() { if (plan.classList.contains("is-open")) { plan.classList.remove("is-open"); cap.textContent = "Tap karke zoom"; document.body.style.overflow = ""; } }
+        function toggleZoom() {
+          if (plan.classList.contains("is-open")) return closeZoom();
+          plan.classList.add("is-open"); cap.textContent = "Tap karke band karein"; document.body.style.overflow = "hidden";
+          plan.scrollLeft = (plan.scrollWidth - plan.clientWidth) / 2; plan.scrollTop = (plan.scrollHeight - plan.clientHeight) / 2;
+        }
+        plan.addEventListener("click", toggleZoom);
+        plan.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleZoom(); } });
+
+        /* counters */
+        function runCount(el) {
+          var to = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || "0", 10), t0 = null, dur = 1400;
+          function fmt(v) { return v.toLocaleString("en-IN", { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+          if (reduce) { el.textContent = fmt(to); return; }
+          function step(ts) { if (!t0) t0 = ts; var k = clamp((ts - t0) / dur, 0, 1); el.textContent = fmt(to * ease(k)); if (k < 1) requestAnimationFrame(step); }
+          requestAnimationFrame(step);
+        }
+
+        /* fade-up + counters via IntersectionObserver */
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+          }, { threshold: 0.12 });
+          document.querySelectorAll(".x-up").forEach(function (el) { io.observe(el); });
+          var co = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) { runCount(e.target); co.unobserve(e.target); } });
+          }, { threshold: 0.6 });
+          document.querySelectorAll("[data-count]").forEach(function (el) { co.observe(el); });
+        } else {
+          document.querySelectorAll(".x-up").forEach(function (el) { el.classList.add("is-in"); });
+        }
+
+        /* scroll scenes */
+        var hero = document.getElementById("hero"), stage = hero.querySelector(".x-stage"), cam = hero.querySelector(".x-cam"), nw = hero.querySelector(".x-new");
+        var above = document.getElementById("upar"), aerial = document.getElementById("aerial"), clouds = above.querySelectorAll("[data-cloud]");
+        var para = document.querySelectorAll("[data-parallax]");
+        function progress(sec) { var r = sec.getBoundingClientRect(), span = sec.offsetHeight - window.innerHeight; return span > 0 ? clamp(-r.top / span, 0, 1) : 1; }
+
+        if (reduce) {
+          nw.style.setProperty("--r", "200%"); stage.style.setProperty("--x-t", 1); cam.style.setProperty("--x-zoom", 1);
+          aerial.style.setProperty("--x-az", 1); aerial.style.setProperty("--x-ao", 1);
+          return;
+        }
+        var ticking = false;
+        function frame() {
+          ticking = false;
+          var p = progress(hero);
+          var w = clamp((p - 0.12) / 0.6, 0, 1);
+          nw.style.setProperty("--r", (ease(w) * 170) + "%");
+          cam.style.setProperty("--x-zoom", (1.14 - 0.14 * ease(clamp(p / 0.8, 0, 1))).toFixed(4));
+          stage.style.setProperty("--x-p", p.toFixed(3));
+          stage.style.setProperty("--x-t", ease(clamp((p - 0.62) / 0.28, 0, 1)).toFixed(3));
+
+          var q = progress(above), r = above.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < window.innerHeight) {
+            var o = ease(clamp(q / 0.6, 0, 1));
+            aerial.style.setProperty("--x-az", (0.7 + 0.3 * o).toFixed(4));
+            aerial.style.setProperty("--x-ao", (0.3 + 0.7 * o).toFixed(3));
+            clouds.forEach(function (c) { var d = parseFloat(c.dataset.cloud); c.style.transform = "translate3d(" + (d * o * 70) + "vw," + (Math.abs(d) * o * -10) + "svh,0)"; c.style.opacity = (1 - o * 0.9).toFixed(3); });
+          }
+          var vh = window.innerHeight;
+          para.forEach(function (el) {
+            var b = el.getBoundingClientRect(); if (b.bottom < -200 || b.top > vh + 200) return;
+            var off = (b.top + b.height / 2 - vh / 2) * parseFloat(el.dataset.parallax);
+            el.style.transform = "translate3d(0," + off.toFixed(1) + "px,0)";
+          });
+        }
+        function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        frame();
+      })();
+    </script>
+    <script>
+      /* walkthrough: scroll-driven camera through the first floor */
+      (function () {
+        var wt = document.getElementById("wt"); if (!wt) return;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+        var smooth = function (t) { return t * t * (3 - 2 * t); };
+        var stage = wt.querySelector(".x-wt__stage"), box = wt.querySelector(".x-wt__rooms");
+        var rooms = [].slice.call(wt.querySelectorAll(".x-room"));
+        var cams = rooms.map(function (r) { return r.querySelector(".x-room__cam"); });
+        var caps = rooms.map(function (r) { return r.querySelector("figcaption"); });
+        var pos = rooms.map(function (r) { return r.dataset.pos.split(",").map(Number); });
+        var N = rooms.length, cur = -1;
+        var counter = document.getElementById("wt-count"), bar = wt.querySelector(".x-wt__prog i");
+        var mini = wt.querySelector(".x-mini"), dot = wt.querySelector(".x-mini__dot");
+        var prev = wt.querySelector('[data-go="-1"]'), next = wt.querySelector('[data-go="1"]');
+        var pans = [[-3, -2], [3, -1], [-2, 2], [3, 1], [-3, 1], [2, -2], [-2, -1], [2, 2]];
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        function placeDot() {
+          if (cur < 0) return;
+          var p = pos[cur];
+          dot.style.transform = "translate3d(" + (p[0] / 100 * mini.clientWidth).toFixed(1) + "px," + (p[1] / 100 * mini.clientHeight).toFixed(1) + "px,0)";
+        }
+        function setCur(i) {
+          if (i === cur) return;
+          cur = i; counter.textContent = pad(i + 1) + " / " + pad(N);
+          prev.disabled = i === 0; next.disabled = i === N - 1;
+          placeDot();
+        }
+        mini.querySelector("img").addEventListener("load", placeDot);
+        window.addEventListener("resize", placeDot);
+
+        if (reduce) {
+          /* simple swipe gallery */
+          function idx() { var step = rooms[1].offsetLeft - rooms[0].offsetLeft || 1; return clamp(Math.round(box.scrollLeft / step), 0, N - 1); }
+          box.addEventListener("scroll", function () { setCur(idx()); }, { passive: true });
+          function goR(d) { var t = clamp(cur + d, 0, N - 1), r = rooms[t]; box.scrollTo({ left: r.offsetLeft - (box.clientWidth - r.offsetWidth) / 2 }); }
+          prev.addEventListener("click", function () { goR(-1); });
+          next.addEventListener("click", function () { goR(1); });
+          setCur(0);
+        } else {
+          var PUSH = 0.68, ticking = false, shown = rooms.map(function () { return true; });
+          function span() { return wt.offsetHeight - window.innerHeight; }
+          function frame() {
+            ticking = false;
+            var r = wt.getBoundingClientRect(), s = span();
+            if (r.bottom < -50 || r.top > window.innerHeight + 50) return;
+            var p = s > 0 ? clamp(-r.top / s, 0, 1) : 0;
+            var f = Math.min(p * N, N - 0.0001), i = Math.floor(f), u = f - i, last = i === N - 1;
+            var pu = last ? u : Math.min(u / PUSH, 1);
+            var k = last ? 0 : smooth(clamp((u - PUSH) / (1 - PUSH), 0, 1));
+            var push = 0.5 - Math.cos(pu * Math.PI) / 2;
+            for (var j = 0; j < N; j++) {
+              if (j !== i && j !== i + 1 && shown[j]) { rooms[j].style.opacity = 0; shown[j] = false; }
+            }
+            var pan = pans[i], sc = 1 + 0.15 * push + 0.45 * k * k;
+            cams[i].style.transform = "translate3d(" + (pan[0] * push).toFixed(3) + "%," + (pan[1] * push).toFixed(3) + "%,0) scale(" + sc.toFixed(4) + ")";
+            rooms[i].style.opacity = (1 - k).toFixed(3); shown[i] = true;
+            caps[i].style.opacity = clamp(1 - k * 1.8, 0, 1).toFixed(3);
+            caps[i].style.transform = "translate3d(0," + (-k * 24).toFixed(1) + "px,0)";
+            if (!last) {
+              var n = i + 1;
+              cams[n].style.transform = "translate3d(0,0,0) scale(" + (0.9 + 0.1 * k).toFixed(4) + ")";
+              rooms[n].style.opacity = k.toFixed(3); shown[n] = k > 0;
+              var ck = clamp((k - 0.4) / 0.6, 0, 1);
+              caps[n].style.opacity = ck.toFixed(3);
+              caps[n].style.transform = "translate3d(0," + ((1 - ck) * 24).toFixed(1) + "px,0)";
+            }
+            bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+            setCur(k > 0.5 ? i + 1 : i);
+          }
+          function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+          window.addEventListener("scroll", onScroll, { passive: true });
+          window.addEventListener("resize", onScroll);
+          function go(d) {
+            var t = clamp(cur + d, 0, N - 1), s = span();
+            var top = wt.getBoundingClientRect().top + window.scrollY + ((t + 0.02) / N) * s;
+            window.scrollTo({ top: top, behavior: "smooth" });
+          }
+          prev.addEventListener("click", function () { go(-1); });
+          next.addEventListener("click", function () { go(1); });
+          var tx = 0, ty = 0;
+          stage.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+          stage.addEventListener("touchend", function (e) {
+            var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+          }, { passive: true });
+          setCur(0); frame();
+        }
+
+        /* video full screen */
+        var v = document.getElementById("wt-video"), fs = document.getElementById("wt-fs"), po = document.getElementById("wt-poster");
+        v.addEventListener("play", function () { po.hidden = true; });
+        po.addEventListener("click", function () { po.hidden = true; var pp = v.play(); if (pp && pp.catch) pp.catch(function () {}); });
+        fs.addEventListener("click", function () {
+          po.hidden = true;
+          var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+          if (v.requestFullscreen) { v.requestFullscreen().catch(function () {}); }
+          else if (v.webkitRequestFullscreen) { v.webkitRequestFullscreen(); }
+          else if (v.webkitEnterFullscreen) { v.webkitEnterFullscreen(); }
+        });
+      })();
+    </script>
+  </body>
+</html>
